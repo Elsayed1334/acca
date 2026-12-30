@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://acca.itqan-ifrs.com/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/start.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://acca.itqan-ifrs.com/knowledge.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://acca.itqan-ifrs.com/skills.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://acca.itqan-ifrs.com/professional.html</loc><changefreq>weekly</changefreq></url>
@@ -123,4 +124,19 @@
   <url><loc>https://acca.itqan-ifrs.com/mock-fr.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://acca.itqan-ifrs.com/mock-aa.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://acca.itqan-ifrs.com/mock-fm.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-bt.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-ma.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-fa.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-lw.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-pm.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-tx.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-fr.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-aa.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-fm.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-sbl.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-sbr.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-afm.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-apm.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-atx.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://acca.itqan-ifrs.com/plan-aaa.html</loc><changefreq>weekly</changefreq></url>
 </urlset>

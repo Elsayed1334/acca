@@ -8,6 +8,7 @@ DATA = os.path.join(ROOT, 'data')
 def esc(t): return html.escape(str(t), quote=False)
 
 NAV = [('index.html','الرئيسية','Home'),
+       ('start.html','من أين أبدأ','Start here'),
        ('knowledge.html','مستوى المعرفة','Knowledge'),
        ('skills.html','مستوى المهارات','Skills'),
        ('professional.html','المستوى الاحترافي','Strategic'),
@@ -194,7 +195,7 @@ def exam_page(ex, chs):
 <h1>{esc(E['ar'])}</h1>
 <p class="sub">{esc(E['tag_ar'])}</p>
 <div class="lvl"><a class="on" href="{lv}.html"><span class="ar">{LEVEL_NAME[lv][0]}</span><span class="en">{LEVEL_NAME[lv][1]}</span><em>{esc(E['ar'])}</em></a>
-<a href="formulas.html">المعادلات</a>{mocknav}</div>
+<a href="plan-{ex}.html">خطة أسبوعية</a><a href="formulas.html">المعادلات</a>{mocknav}</div>
 <section class="sec"><h2>شكل الامتحان</h2><ul>{fmt}</ul>
 <p class="fine">المصدر: ACCA — صفحة أساسيات {esc(E['full_ar'])} الرسمية.</p></section>
 <h2 class="sh">فصول {esc(E['ar'].split(' — ')[0])}</h2>
@@ -282,7 +283,7 @@ def build():
 </div></section>'''
     open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(page('إتقان ACCA — شرح مؤهل ACCA بالعربي','شرح عربي مفصّل لمؤهل ACCA: BT وMA وFA بمستوى المعرفة — أمثلة، معادلات، أسئلة مشروحة، محاكي امتحان وPDF مجانًا.',SITE+'/',body))
     # sitemap
-    urls = ['index.html','knowledge.html','skills.html','professional.html','booking.html','exemptions.html','formulas.html','support.html'] + [x+'.html' for x in EXAMS] + [d['slug']+'.html' for d in chs] + ['mock-%s.html'%x for x in EXAMS if has_mock(x)]
+    urls = ['index.html','start.html','knowledge.html','skills.html','professional.html','booking.html','exemptions.html','formulas.html','support.html'] + [x+'.html' for x in EXAMS] + [d['slug']+'.html' for d in chs] + ['mock-%s.html'%x for x in EXAMS if has_mock(x)] + ['plan-%s.html'%x for x in EXAMS if any(d['exam']==x for d in chs)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s/%s</loc><changefreq>weekly</changefreq></url>\n' % (SITE, u.replace('index.html','')) for u in urls) + '</urlset>\n'
     open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf-8').write(sm)
