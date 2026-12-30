@@ -174,15 +174,21 @@ def load_chapters():
     ds.sort(key=lambda d: (d['exam'], d['num']))
     return ds
 
+LEVEL = {'bt':'knowledge','ma':'knowledge','fa':'knowledge',
+         'lw':'skills','pm':'skills','tx':'skills','fr':'skills','aa':'skills','fm':'skills',
+         'sbl':'professional','sbr':'professional','afm':'professional','apm':'professional','atx':'professional','aaa':'professional'}
+LEVEL_NAME = {'knowledge':('مستوى المعرفة','Applied Knowledge'),'skills':('مستوى المهارات','Applied Skills'),'professional':('المستوى الاحترافي','Strategic Professional')}
+
 def exam_page(ex, chs):
     E = EXAMS[ex]
+    lv = LEVEL.get(ex,'knowledge')
     cards = ''.join('''<a class="card" href="%s.html"><b>%s</b><span class="t">%s</span><em>%s</em></a>'''
                     % (d['slug'], esc(d['area']), esc(d['title_ar']), esc(d['sub_ar'][:110])) for d in chs)
     fmt = ''.join('<li>%s</li>' % esc(x) for x in E['fmt_ar'])
     body = f'''<div class="crumb">{esc(E['ar'])}</div>
 <h1>{esc(E['ar'])}</h1>
 <p class="sub">{esc(E['tag_ar'])}</p>
-<div class="lvl"><a class="on" href="knowledge.html"><span class="ar">مستوى المعرفة</span><span class="en">Applied Knowledge</span><em>{esc(E['ar'])}</em></a>
+<div class="lvl"><a class="on" href="{lv}.html"><span class="ar">{LEVEL_NAME[lv][0]}</span><span class="en">{LEVEL_NAME[lv][1]}</span><em>{esc(E['ar'])}</em></a>
 <a href="formulas.html">المعادلات</a><a href="mock-{ex}.html">محاكي الامتحان</a></div>
 <section class="sec"><h2>شكل الامتحان</h2><ul>{fmt}</ul>
 <p class="fine">المصدر: ACCA — صفحة أساسيات {esc(E['full_ar'])} الرسمية.</p></section>
@@ -200,7 +206,7 @@ def level_page(kind):
     if kind == 'knowledge':
         exams = ['bt','ma','fa']; live = True
     elif kind == 'skills':
-        exams = ['lw','pm','tx','fr','aa','fm']; live = False
+        exams = ['lw','pm','tx','fr','aa','fm']; live = True
     else:
         exams = ['sbl','sbr','afm','apm','atx','aaa']; live = False
     names_ar = {'lw':'LW — قانون الأعمال','pm':'PM — إدارة الأداء','tx':'TX — الضرائب','fr':'FR — التقارير المالية','aa':'AA — المراجعة والتأكيد','fm':'FM — الإدارة المالية',
@@ -216,8 +222,10 @@ def level_page(kind):
         else:
             cards += '<div class="card" style="border-top-color:#c9d3dd"><b>%s</b><span class="t">%s</span><em>%s</em><em style="color:#a3232b;font-weight:700">%s</em></div>' % (
                 x.upper(), esc(names_ar[x]), esc(names_en[x]), 'المرحلة القادمة' if live else 'المرحلة القادمة')
-    note = ('<div class="note">مستوى المعرفة كامل الآن: ثلاثة امتحانات بشرح عربي مفصّل، أمثلة، أسئلة ومحاكي. ومستويا المهارات والاحترافي يُبنيان على مراحل ويُنشر كل منهما كاملًا.</div>'
+    note = ('<div class="note">مستوى المعرفة كامل: ثلاثة امتحانات بشرح عربي مفصّل، أمثلة، أسئلة ومحاكي.</div>'
             if kind == 'knowledge' else
+            '<div class="note">مستوى المهارات: ستة امتحانات بشرح عربي مفصّل وأمثلة وأسئلة مشروحة ومحاكي، بنفس عمق مستوى المعرفة.</div>'
+            if kind == 'skills' else
             '<div class="note">هذا المستوى في المرحلة القادمة. مستوى المعرفة (BT وMA وFA) جاهز الآن بالكامل، ويشتغل كل مستوى لوحده بمبدّل واضح بين المستويات.</div>')
     body = f'''<div class="crumb">مستويات مؤهل ACCA</div>
 <h1>{esc(ttl[0])}</h1>
