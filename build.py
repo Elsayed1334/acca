@@ -145,7 +145,7 @@ def chapter(d):
                '<div class="ar">%s</div><div class="en">%s</div></section>' % (mcq_html(d['mcq'],'ar'), mcq_html(d['mcq'],'en')))
     out.append('''<div class="sec" style="text-align:center">
 <label class="chk"><input type="checkbox" id="done"> <span class="ar">أتممت هذا الفصل</span><span class="en">I finished this chapter</span></label>
-<div style="margin-top:12px"><a class="chip" href="%s.html">← <span class="ar">كل فصول %s</span><span class="en">All %s chapters</span></a> <a class="chip" href="mock-%s.html"><span class="ar">محاكي الامتحان</span><span class="en">Exam simulator</span></a></div></div>''' % (ex, E['ar'].split(' — ')[0], ex.upper(), ex))
+<div style="margin-top:12px"><a class="chip" href="%s.html">← <span class="ar">كل فصول %s</span><span class="en">All %s chapters</span></a>%s</div></div>''' % (ex, E['ar'].split(' — ')[0], ex.upper(), (' <a class="chip" href="mock-%s.html"><span class="ar">محاكي الامتحان</span><span class="en">Exam simulator</span></a>' % ex) if has_mock(ex) else ''))
     out.append('<div class="printfoot"><span class="ar">إتقان ACCA — شبكة إتقان — المحاسب: السيد إبراهيم</span><span class="en">Itqan ACCA — Itqan network — Accountant: Elsayed Ibrahim</span></div>')
     out.append(MCQ_JS)
     out.append('''<script>(function(){var s='%s',c=document.getElementById('done'),p=ACCA.prog();
@@ -174,6 +174,9 @@ def load_chapters():
     ds.sort(key=lambda d: (d['exam'], d['num']))
     return ds
 
+def has_mock(ex):
+    return os.path.exists(os.path.join(ROOT, 'data', 'mock-%s.json' % ex))
+
 LEVEL = {'bt':'knowledge','ma':'knowledge','fa':'knowledge',
          'lw':'skills','pm':'skills','tx':'skills','fr':'skills','aa':'skills','fm':'skills',
          'sbl':'professional','sbr':'professional','afm':'professional','apm':'professional','atx':'professional','aaa':'professional'}
@@ -181,6 +184,8 @@ LEVEL_NAME = {'knowledge':('مستوى المعرفة','Applied Knowledge'),'ski
 
 def exam_page(ex, chs):
     E = EXAMS[ex]
+    mocknav = ('<a href="mock-%s.html">محاكي الامتحان</a>' % ex) if has_mock(ex) else ''
+    mockcta = ('<div class="cta">جرّب الامتحان بالوقت الحقيقي: <a class="btn" href="mock-%s.html">محاكي %s</a></div>' % (ex, esc(E['ar'].split(' — ')[0]))) if has_mock(ex) else ''
     lv = LEVEL.get(ex,'knowledge')
     cards = ''.join('''<a class="card" href="%s.html"><b>%s</b><span class="t">%s</span><em>%s</em></a>'''
                     % (d['slug'], esc(d['area']), esc(d['title_ar']), esc(d['sub_ar'][:110])) for d in chs)
@@ -189,12 +194,12 @@ def exam_page(ex, chs):
 <h1>{esc(E['ar'])}</h1>
 <p class="sub">{esc(E['tag_ar'])}</p>
 <div class="lvl"><a class="on" href="{lv}.html"><span class="ar">{LEVEL_NAME[lv][0]}</span><span class="en">{LEVEL_NAME[lv][1]}</span><em>{esc(E['ar'])}</em></a>
-<a href="formulas.html">المعادلات</a><a href="mock-{ex}.html">محاكي الامتحان</a></div>
+<a href="formulas.html">المعادلات</a>{mocknav}</div>
 <section class="sec"><h2>شكل الامتحان</h2><ul>{fmt}</ul>
 <p class="fine">المصدر: ACCA — صفحة أساسيات {esc(E['full_ar'])} الرسمية.</p></section>
 <h2 class="sh">فصول {esc(E['ar'].split(' — ')[0])}</h2>
 <div class="grid">{cards}</div>
-<div class="cta">جرّب الامتحان بالوقت الحقيقي: <a class="btn" href="mock-{ex}.html">محاكي {esc(E['ar'].split(' — ')[0])}</a></div>
+{mockcta}
 <p class="fine">التقدم: <span id="prog">—</span></p>
 <script>(function(){{var p=ACCA.prog(),n=0,list=%s;
 list.forEach(function(s){{if(p[s])n++;}});
@@ -277,7 +282,7 @@ def build():
 </div></section>'''
     open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(page('إتقان ACCA — شرح مؤهل ACCA بالعربي','شرح عربي مفصّل لمؤهل ACCA: BT وMA وFA بمستوى المعرفة — أمثلة، معادلات، أسئلة مشروحة، محاكي امتحان وPDF مجانًا.',SITE+'/',body))
     # sitemap
-    urls = ['index.html','knowledge.html','skills.html','professional.html','booking.html','exemptions.html','formulas.html','support.html'] + [x+'.html' for x in EXAMS] + [d['slug']+'.html' for d in chs] + ['mock-%s.html'%x for x in EXAMS]
+    urls = ['index.html','knowledge.html','skills.html','professional.html','booking.html','exemptions.html','formulas.html','support.html'] + [x+'.html' for x in EXAMS] + [d['slug']+'.html' for d in chs] + ['mock-%s.html'%x for x in EXAMS if has_mock(x)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s/%s</loc><changefreq>weekly</changefreq></url>\n' % (SITE, u.replace('index.html','')) for u in urls) + '</urlset>\n'
     open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf-8').write(sm)
