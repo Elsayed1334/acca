@@ -6,7 +6,13 @@ from cfg import SITE, EXAMS
 
 SPEC = {'bt': dict(a1=16, a2=30, mtq=6, mtq_marks=4, mins=120),
         'ma': dict(a1=0,  a2=35, mtq=3, mtq_marks=10, mins=120),
-        'fa': dict(a1=0,  a2=35, mtq=2, mtq_marks=15, mins=120)}
+        'fa': dict(a1=0,  a2=35, mtq=2, mtq_marks=15, mins=120),
+        'lw': dict(a1=20, a2=25, mtq=5, mtq_marks=6, mins=120),
+        'pm': dict(a1=0,  a2=15, mtq=3, mtq_marks=10, mins=180),
+        'tx': dict(a1=0,  a2=15, mtq=3, mtq_marks=10, mins=180),
+        'fr': dict(a1=0,  a2=15, mtq=3, mtq_marks=10, mins=180),
+        'aa': dict(a1=0,  a2=15, mtq=3, mtq_marks=10, mins=180),
+        'fm': dict(a1=0,  a2=15, mtq=3, mtq_marks=10, mins=180)}
 
 def build(ex):
     chs = [d for d in load_chapters() if d['exam'] == ex]
@@ -21,7 +27,7 @@ def build(ex):
     spec = SPEC[ex]
     body = f'''<div class="crumb">{esc(EXAMS[ex]['ar'])}</div>
 <h1>محاكي {esc(EXAMS[ex]['ar'].split(' — ')[0])} — امتحان بالوقت الحقيقي</h1>
-<p class="sub">نفس شكل الامتحان: {esc(EXAMS[ex]['time_ar'])}. القسم أ أسئلة موضوعية، والقسم ب أسئلة متعددة المهام على سيناريو. اختر الإجابة ثم اضغط «سلّم الامتحان» لتصحيح كل سؤال بشرحه.</p>
+<p class="sub">نفس زمن الامتحان: {esc(EXAMS[ex]['time_ar'])}. القسم أ أسئلة موضوعية، والقسم ب أسئلة متعددة المهام على سيناريو، وكلها بدرجاتها الرسمية. اختر الإجابة ثم اضغط «سلّم الامتحان» لتصحيح كل سؤال بشرحه. الأسئلة الإنشائية الطويلة تُتدرَّب في تمارين الفصول المحسوبة.</p>
 <div class="bar"><span id="clock">⏱ 02:00:00</span><span id="cnt">٠ / ٠</span><button class="b" id="submit" type="button">سلّم الامتحان</button><button class="b" id="restart" type="button" style="background:#e8d3ae">إعادة</button></div>
 <div id="exam"></div>
 <div id="result"></div>
